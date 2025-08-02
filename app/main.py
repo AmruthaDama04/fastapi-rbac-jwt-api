@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from app.database import setup_db
-from app.routers import user_routes, project_routes  # <- This must exist
+from app.routers import user_routes, project_routes
 
 app = FastAPI()
 
@@ -8,5 +8,5 @@ app = FastAPI()
 def startup():
     setup_db()
 
-app.include_router(user_routes)  # <- This is required
+app.include_router(user_routes)
 app.include_router(project_routes)
